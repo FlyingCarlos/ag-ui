@@ -185,16 +185,15 @@ export const agentsIntegrations = {
     };
   },
 
-  agno: async () =>
-    mapAgents(
-      (path) => new AgnoAgent({ url: `${envVars.agnoUrl}/${path}/agui` }),
-      {
-        agentic_chat: "agentic_chat",
-        tool_based_generative_ui: "tool_based_generative_ui",
-        backend_tool_rendering: "backend_tool_rendering",
-        human_in_the_loop: "human_in_the_loop",
-      }
-    ),
+  agno: async () => {
+    const agent = new AgnoAgent({ url: `${envVars.agnoUrl}/agui` });
+    return {
+      agentic_chat: agent,
+      tool_based_generative_ui: agent,
+      backend_tool_rendering: agent,
+      human_in_the_loop: agent,
+    };
+  },
 
   "spring-ai": async () =>
     mapAgents(
