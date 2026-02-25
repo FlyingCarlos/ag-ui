@@ -8,6 +8,7 @@ import CodeViewer from "@/components/code-viewer/code-viewer";
 import { useURLParams } from "@/contexts/url-params-context";
 import { cn } from "@/lib/utils";
 import type { Feature } from "@/types/integration";
+import EventLogPanel from "@/components/event-log-panel";
 
 type FileItem = {
   name: string;
@@ -64,8 +65,11 @@ export default function FeatureLayoutClient({ children }: Props) {
       // if not used in iframe, round the corners of the content area
       !sidebarHidden && "rounded-lg",
     )}>
-      <div className="flex flex-col h-full overflow-auto">
-        {content}
+      <div className="flex flex-col h-full">
+        <div className="flex-1 min-h-0 overflow-auto">
+          {content}
+        </div>
+        <EventLogPanel />
       </div>
     </div>
   );
